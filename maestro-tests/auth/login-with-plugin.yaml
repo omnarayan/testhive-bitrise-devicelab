@@ -1,0 +1,21 @@
+appId: com.testhiveapp
+name: "Login - Using Plugin"
+tags:
+  - auth
+  - plugin
+---
+# Fresh start
+- launchApp:
+    clearState: true
+
+- assertVisible: "Welcome Back"
+
+# Use the login plugin instead of runFlow
+- login:
+    username: devicelab
+    password: robustest
+
+# Verify we're on products screen
+- assertVisible: "TestHive"
+- assertVisible:
+    id: "products-screen"

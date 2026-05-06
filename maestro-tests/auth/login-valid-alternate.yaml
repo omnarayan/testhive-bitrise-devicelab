@@ -1,0 +1,23 @@
+appId: com.testhiveapp
+name: "Login - Valid Alternate Credentials"
+tags:
+  - login
+  - smoke
+---
+# Independent test - starts fresh
+- launchApp:
+    clearState: true
+
+- assertVisible: "Welcome Back"
+
+# Use login flow with alternate credentials
+- runFlow:
+    file: ../common/login.yaml
+    env:
+      username: a
+      password: a
+
+# Verify successful login
+- assertVisible: "TestHive"
+- assertVisible:
+    id: "products-screen"

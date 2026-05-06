@@ -1,0 +1,33 @@
+appId: com.testhiveapp
+name: "Login - Invalid Username"
+tags:
+  - login
+  - negative
+---
+# Independent test - starts fresh
+- launchApp:
+    clearState: true
+
+- assertVisible: "Welcome Back"
+
+# Try invalid username
+- tapOn:
+    id: "username-input"
+- inputText: "wronguser"
+
+- tapOn:
+    id: "password-input"
+- inputText: "robustest"
+
+- tapOn:
+    id: "login-button"
+
+# Verify error message
+- assertVisible:
+    text: "Invalid username or password"
+    id: "error-message"
+
+# Should still be on login screen
+- assertVisible: "Welcome Back"
+- assertNotVisible:
+    id: "products-screen"

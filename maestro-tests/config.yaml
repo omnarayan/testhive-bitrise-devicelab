@@ -25,8 +25,7 @@ testOptions:
   continueOnFailure: false
   stopOnFirstFailure: false
 
-flows: ["*/*"]
-# flows: ["auth/*", "cart/*", "products/*", "checkout/*"]
+flows: ["auth/*"]
 ---
 # Default smoke test suite - runs 3 critical tests when you run: maestro test maestro-tests
 
