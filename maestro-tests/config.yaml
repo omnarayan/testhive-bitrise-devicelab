@@ -1,0 +1,40 @@
+# TestHive Maestro Test Configuration
+# This is the default configuration when running: maestro test maestro-tests
+
+appId: com.testhiveapp
+name: "TestHive - Default Test Run"
+tags:
+  - smoke
+env:
+  # Default test credentials
+  USERNAME: devicelab
+  PASSWORD: robustest
+  
+  # Test data
+  TEST_ADDRESS: "123 Test St"
+  TEST_CITY: "Test City"
+  TEST_ZIPCODE: "90210"
+  TEST_CARD: "4111111111111111"
+  
+  # Timeouts
+  DEFAULT_TIMEOUT: 30000
+  ANIMATION_TIMEOUT: 1000
+
+# Test configuration
+testOptions:
+  continueOnFailure: false
+  stopOnFirstFailure: false
+
+flows: ["*/*"]
+# flows: ["auth/*", "cart/*", "products/*", "checkout/*"]
+---
+# Default smoke test suite - runs 3 critical tests when you run: maestro test maestro-tests
+
+# Test 1: Valid Login
+# - runFlow: auth/login-valid-primary.yaml
+
+# Test 2: Add to Cart
+# - runFlow: cart/add-single-product-to-cart.yaml
+
+# Test 3: Complete Purchase Flow
+# - runFlow: checkout/complete-purchase-flow.yaml

@@ -1,0 +1,23 @@
+appId: com.testhiveapp
+name: "Login - Valid Primary Credentials"
+tags:
+  - auth
+  - smoke
+---
+# Independent test - starts fresh
+- launchApp:
+    clearState: true
+
+- assertVisible: "Welcome Back"
+
+# Use login flow with primary credentials
+- runFlow:
+    file: ../common/login.yaml
+    env:
+      username: devicelab
+      password: robustest
+
+# Verify successful login
+- assertVisible: "TestHive"
+- assertVisible:
+    id: "products-screen"
